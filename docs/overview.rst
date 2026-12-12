@@ -9,7 +9,7 @@ Overview
 System Overview
 ===============
 
-| Soshinki は、建設現場などに設置した騒音計・振動計・簡易気象計の計測データを収集・管理する IoT システムです。
+| 「ソウシンキ」は、建設現場などに設置した騒音計・振動計・簡易気象計の計測データを収集・管理する IoT システムです。
 | Soshinki is an IoT system that collects and manages measurement data from noise meters, vibration meters and weather stations installed at construction sites and other places.
 
 | システムは以下の 2 つのソフトウェアで構成されます。

@@ -1,4 +1,4 @@
-# soshinki-firmware-docs
+# soshinki-firmware_docs
 
 Source of the [soshinki-firmware](https://github.com/questar-ac/soshinki-firmware) documentation,
 written in reStructuredText for [Sphinx](https://www.sphinx-doc.org/) and Read the Docs.

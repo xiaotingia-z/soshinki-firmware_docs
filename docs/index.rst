@@ -4,7 +4,7 @@
 soshinki-firmware documentation
 =================================
 
-| 本ドキュメントは、騒音・振動・気象計測システム (Soshinki) の端末ファームウェア `soshinki-firmware <https://github.com/questar-ac/soshinki-firmware>`_ のドキュメントです。
+| 本ドキュメントは、騒音・振動・気象計測システム (「ソウシンキ」) の端末ファームウェア `soshinki-firmware <https://github.com/questar-ac/soshinki-firmware>`_ について記載します。
 | This is the documentation of `soshinki-firmware <https://github.com/questar-ac/soshinki-firmware>`_, the terminal firmware of the noise, vibration and weather measurement system (Soshinki).
 
 | フロントエンドを開発する方は、まず :ref:`Overview <chapter-overview>` と :ref:`MQTT Messages <chapter-mqttmessages>` をお読みください。
