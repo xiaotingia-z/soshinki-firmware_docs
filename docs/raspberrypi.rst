@@ -12,8 +12,8 @@ Deploying to Raspberry Pi
 Cross-building
 ==============
 
-| クロスビルドには `cargo-zigbuild <https://github.com/rust-cross/cargo-zigbuild>`_ を使い、`Zig <https://ziglang.org/>`_ をクロスリンカとして使用します (``sudo`` は不要です)。初回のみ ``make setup-cross`` でクロスビルド環境を導入します。
-| Cross-building uses `cargo-zigbuild <https://github.com/rust-cross/cargo-zigbuild>`_ with `Zig <https://ziglang.org/>`_ as the cross linker (no ``sudo`` is needed). Install the cross-build environment with ``make setup-cross`` only the first time.
+| クロスビルドには `cargo-zigbuild <https://github.com/rust-cross/cargo-zigbuild>`_ を使い、`Zig <https://ziglang.org/>`_ をクロスリンカとして使用します (``sudo`` は不要です)。初回のみ ``make setup-cross`` でクロスビルド環境を導入します。Rust ツールチェインのバージョンを変更したとき (例: nightly 版から stable 版 1.99.0 への移行) も、クロスビルド用ターゲットはツールチェインごとに必要なため、``make setup-cross`` を再度実行してください。
+| Cross-building uses `cargo-zigbuild <https://github.com/rust-cross/cargo-zigbuild>`_ with `Zig <https://ziglang.org/>`_ as the cross linker (no ``sudo`` is needed). Install the cross-build environment with ``make setup-cross`` only the first time. Run ``make setup-cross`` again when the Rust toolchain version changes (e.g. the move from nightly to stable 1.99.0), because the cross-build targets are installed per toolchain.
 
 .. code-block:: bash
 

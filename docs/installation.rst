@@ -36,8 +36,8 @@ Source code
 Dependencies
 ============
 
-| soshinki-firmware は Rust で記述されており、Rust コンパイラの **nightly 版** ツールチェインを必要とします。Rust ツールチェインは `mise <https://mise.jdx.dev/>`_ で管理します。
-| soshinki-firmware is written in Rust and requires the **nightly** Rust toolchain. The Rust toolchain is managed by `mise <https://mise.jdx.dev/>`_.
+| soshinki-firmware は Rust で記述されており、Rust コンパイラの **stable 版** ツールチェイン (バージョン 1.99.0 に固定) でビルドします。Rust ツールチェインは `mise <https://mise.jdx.dev/>`_ で管理します。
+| soshinki-firmware is written in Rust and is built with the **stable** Rust toolchain (pinned to version 1.99.0). The Rust toolchain is managed by `mise <https://mise.jdx.dev/>`_.
 
 Requirements for soshinki-firmware
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -50,7 +50,7 @@ Requirements for soshinki-firmware
 Tools required
 ^^^^^^^^^^^^^^
 
-* `mise <https://mise.jdx.dev/>`_ : mise is a polyglot tool version manager. It manages the Rust toolchain (nightly) of this project.
+* `mise <https://mise.jdx.dev/>`_ : mise is a polyglot tool version manager. It manages the Rust toolchain (stable 1.99.0) of this project.
 * `GNU Make <https://www.gnu.org/software/make/>`_ : The build and run steps are defined in ``Makefile``.
 * `GitHub CLI <https://cli.github.com/>`_ : ``gh`` is GitHub on the command line. It is used to authenticate to GitHub.
 * `direnv <https://direnv.net/>`_ : direnv is an extension for your shell. It augments existing shells with a new feature that can load and unload environment variables depending on the current directory.
@@ -203,8 +203,8 @@ macOS
 Setting up the Rust toolchain
 =============================
 
-| mise を使って、プロジェクトの Rust ツールチェイン (nightly 版) を導入します。この操作は初回に一度だけ行います。
-| Install the Rust toolchain (nightly) of the project by using mise. You need to do this only once.
+| mise を使って、プロジェクトの Rust ツールチェイン (stable 版 1.99.0) を導入します。この操作は初回に一度だけ行います。
+| Install the Rust toolchain (stable 1.99.0) of the project by using mise. You need to do this only once.
 
 .. code-block:: bash
 
@@ -214,13 +214,13 @@ Setting up the Rust toolchain
     mise install
     ....    ....
     mise exec -- rustup show active-toolchain
-    nightly-2026-09-29-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+    1.99.0-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
 
-| ``make setup`` の最後に表示されるツールチェインが ``nightly-*`` であることを必ず確認してください。soshinki-firmware は nightly 版でしか提供されない機能を使用しているため、通常版 (stable) ではコンパイルできません。
-| Make sure that the toolchain displayed at the end of ``make setup`` is ``nightly-*``. soshinki-firmware uses features that are provided only by the nightly toolchain, so it cannot be compiled with the stable toolchain.
+| ``make setup`` の最後に表示されるツールチェインが ``1.99.0-*`` であることを必ず確認してください。soshinki-firmware は nightly 版でしか提供されない機能を使用しないため、stable 版でコンパイルできます。
+| Make sure that the toolchain displayed at the end of ``make setup`` is ``1.99.0-*``. soshinki-firmware does not use any nightly-only features, so it compiles with the stable toolchain.
 
-| プロジェクト直下の ``mise.toml`` と ``rust-toolchain.toml`` によって、このディレクトリ内では nightly 版が自動的に使われます。
-| By ``mise.toml`` and ``rust-toolchain.toml`` at the top of the project, the nightly toolchain is used automatically in this directory.
+| プロジェクト直下の ``mise.toml`` と ``rust-toolchain.toml`` によって、このディレクトリ内では stable 版 1.99.0 が自動的に使われます。
+| By ``mise.toml`` and ``rust-toolchain.toml`` at the top of the project, the stable toolchain 1.99.0 is used automatically in this directory.
 
 .. code-block:: toml
 
@@ -230,7 +230,7 @@ Setting up the Rust toolchain
 
     # rust-toolchain.toml
     [toolchain]
-    channel = "nightly"
+    channel = "1.99.0"
 
 .. _section-build:
 

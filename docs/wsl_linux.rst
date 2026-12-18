@@ -33,8 +33,8 @@ Platform Dependencies
 Dependencies
 ============
 
-| soshinki-firmware は Rust で記述されており、Rust コンパイラの **nightly 版** ツールチェインを必要とします。Rust ツールチェインは `mise <https://mise.jdx.dev/>`_ で管理します。
-| soshinki-firmware is written in Rust and requires the **nightly** Rust toolchain. The Rust toolchain is managed by `mise <https://mise.jdx.dev/>`_.
+| soshinki-firmware は Rust で記述されており、Rust コンパイラの **stable 版** ツールチェイン (バージョン 1.99.0 に固定) でビルドします。Rust ツールチェインは `mise <https://mise.jdx.dev/>`_ で管理します。
+| soshinki-firmware is written in Rust and is built with the **stable** Rust toolchain (pinned to version 1.99.0). The Rust toolchain is managed by `mise <https://mise.jdx.dev/>`_.
 
 Requirements for soshinki-firmware
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -44,7 +44,7 @@ Requirements for soshinki-firmware
 Tools required
 ^^^^^^^^^^^^^^
 
-* `mise <https://mise.jdx.dev/>`_ : mise is a polyglot tool version manager. It manages the Rust toolchain (nightly) of this project.
+* `mise <https://mise.jdx.dev/>`_ : mise is a polyglot tool version manager. It manages the Rust toolchain (stable 1.99.0) of this project.
 * `GNU Make <https://www.gnu.org/software/make/>`_ : The build and run steps are defined in ``Makefile``.
 * `GitHub CLI <https://cli.github.com/>`_ : ``gh`` is GitHub on the command line. It is used to authenticate to GitHub.
 * `direnv <https://direnv.net/>`_ : direnv is an extension for your shell. It augments existing shells with a new feature that can load and unload environment variables depending on the current directory.
@@ -132,14 +132,14 @@ Getting the source
     $ systemctl is-active redis
     active
 
-    # set up the Rust toolchain (nightly) by mise (only once)
+    # set up the Rust toolchain (stable 1.99.0) by mise (only once)
     $ mise trust
     $ make setup
     ....    ....
-    nightly-2026-09-29-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+    1.99.0-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
 
-| ``make setup`` の最後に表示されるツールチェインが ``nightly-*`` であることを必ず確認してください。
-| Make sure that the toolchain displayed at the end of ``make setup`` is ``nightly-*``.
+| ``make setup`` の最後に表示されるツールチェインが ``1.99.0-*`` であることを必ず確認してください。
+| Make sure that the toolchain displayed at the end of ``make setup`` is ``1.99.0-*``.
 
 .. _section-wsllinux-build:
 
