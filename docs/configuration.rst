@@ -66,7 +66,7 @@ Environment file
     DB_PORT=6379
     DB_PASSWORD="<redis_password>"
 
-    IOT_CLIENT_ID="skz00010-soshinki"
+    IOT_CLIENT_ID="{device_id}-soshinki"
     IOT_ENDPOINT_URI="questar-net.dev"
     IOT_ENDPOINT_PORT=8883
     IOT_CA_PATH="/home/soshinki/.config/iot/ISRG_Root_X1.pem"
@@ -181,8 +181,8 @@ MQTT broker
     * - Name
       - Description
     * - ``IOT_CLIENT_ID``
-      - | MQTT ブローカーに対する端末のクライアント ID (必須)。端末ごとに一意にします (例: ``skz00010-soshinki``)。
-        | Client ID of the terminal for the MQTT broker (required). Make it unique for each terminal (e.g. ``skz00010-soshinki``).
+      - | MQTT ブローカーに対する端末のクライアント ID (必須)。端末ごとに一意にします。``{device_id}`` は ``APP_DEVICE_ID`` を小文字英数字化した値に置換されます (例: ``{device_id}-soshinki`` → ``skz00010-soshinki``)。
+        | Client ID of the terminal for the MQTT broker (required). Make it unique for each terminal. ``{device_id}`` is replaced with ``APP_DEVICE_ID`` converted to lowercase alphanumerics (e.g. ``{device_id}-soshinki`` → ``skz00010-soshinki``).
     * - ``IOT_ENDPOINT_URI``
       - | MQTT ブローカーのホスト名 (必須)。
         | Host name of the MQTT broker (required).

@@ -84,8 +84,8 @@ Creating a boot image
 
 - | ``DEVICE_ID`` には小文字のデバイス ID を指定します (省略時 ``ska00010``)。デバイス ID の規則は :ref:`Device ID <section-configuration-deviceid>` を参照してください。
   | Give the device ID in lowercase as ``DEVICE_ID`` (default ``ska00010``). For the rules of device IDs, see :ref:`Device ID <section-configuration-deviceid>`.
-- | ``DEVICE_ID`` から、ホスト名 (``<DEVICE_ID>-soshinki``)、``APP_DEVICE_ID`` (大文字)、``IOT_CLIENT_ID`` (``<DEVICE_ID>-soshinki``) が導かれ、端末の ``~/.env.release`` に書き込まれます。
-  | The host name (``<DEVICE_ID>-soshinki``), ``APP_DEVICE_ID`` (uppercase) and ``IOT_CLIENT_ID`` (``<DEVICE_ID>-soshinki``) are derived from ``DEVICE_ID`` and written to ``~/.env.release`` on the terminal.
+- | ``DEVICE_ID`` から、ホスト名 (``<DEVICE_ID>-soshinki``) と ``APP_DEVICE_ID`` (大文字) が導かれ、``APP_DEVICE_ID`` は端末の ``~/.env.release`` に書き込まれます。``IOT_CLIENT_ID`` は ``{device_id}-soshinki`` のままで、ファームウェアが起動時に ``APP_DEVICE_ID`` から展開します。
+  | The host name (``<DEVICE_ID>-soshinki``) and ``APP_DEVICE_ID`` (uppercase) are derived from ``DEVICE_ID``, and ``APP_DEVICE_ID`` is written to ``~/.env.release`` on the terminal. ``IOT_CLIENT_ID`` stays ``{device_id}-soshinki`` and the firmware expands it from ``APP_DEVICE_ID`` at startup.
 - | MQTT ブローカーの認証情報は、リポジトリ外の認証情報ファイル (``scripts/cloud-backend/fetch-credentials.sh`` で作成) から読み込まれ、イメージ内の ``~/.env.release`` に書き込まれます。
   | The MQTT broker credentials are read from a credentials file outside the repository (created by ``scripts/cloud-backend/fetch-credentials.sh``) and written to ``~/.env.release`` in the image.
 
